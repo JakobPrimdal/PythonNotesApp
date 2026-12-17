@@ -287,3 +287,9 @@ def test_discard_tag_reference_raises_when_tag_not_present():
     # Act & Arrange
     with pytest.raises(ValueError):
         note.discard_tag_reference(uuid.uuid4())
+
+
+def test_create_note_rejects_missing_title():
+    # Act & Assert
+    with pytest.raises(ValueError):
+        Note.create(title=None, content="content")

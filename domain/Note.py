@@ -16,7 +16,13 @@ class Note:
     _is_archived: bool = field(default=False, repr=False)
 
     def __post_init__(self) -> None:
-        if self._title.strip() == "" and self._content.strip() == "":
+        self._validate_title_and_content(self._title, self._content)
+
+    @staticmethod
+    def _validate_title_and_content(title: str, content: str) -> None:
+        if not isinstance(title, str) or not isinstance(content, str):
+            raise ValueError("Title and content must be strings")
+        if title.strip() == "" and content.strip() == "":
             raise ValueError("Empty title and empty content is not allowed for any note")
 
     @classmethod
@@ -39,8 +45,7 @@ class Note:
     def update_title(self, new_title: str) -> None:
         if self._is_archived:
             raise ValueError("Cannot change title of an archived note")
-        if new_title.strip() == "" and self._content.strip() == "":
-            raise ValueError("Empty title and empty content is not allowed")
+        self._validate_title_and_content(new_title, self._content)
         self._title = new_title
 
     @property
@@ -50,8 +55,7 @@ class Note:
     def update_content(self, new_content: str) -> None:
         if self._is_archived:
             raise ValueError("Cannot change content of an archived note")
-        if new_content.strip() == "" and self._title.strip() == "":
-            raise ValueError("Empty content and empty title is not allowed of an archived note")
+        self._validate_title_and_content(self._title, new_content)
         self._content = new_content
 
     @property
