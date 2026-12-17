@@ -27,6 +27,12 @@ class InMemoryNoteRepository:
         ]
         return notes
 
+    def get_by_tag_id(self, tag_uuid: UUID) -> list[Note]:
+        notes = [
+            note for note in self._notes.values() if tag_uuid in note.tag_ids
+        ]
+        return notes
+
     def save(self, note: Note) -> None:
         self._notes[note.id] = note
 

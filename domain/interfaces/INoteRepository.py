@@ -15,6 +15,9 @@ class INoteRepository(Protocol):
     def get_by_folder_id(self, folder_uuid: UUID) -> list[Note]:
         ...
 
+    def get_by_tag_id(self, tag_uuid: UUID) -> list[Note]:
+        ...
+
     def save(self, note: Note) -> None:
         ...
 
