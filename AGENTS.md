@@ -33,6 +33,22 @@ Guidance for AI agents and contributors working in this repository.
    other text added to the repository. Do not introduce Danish or any other
    language.
 
+## Git workflow
+
+- **Never commit directly to `main`.** The `main` branch is protected.
+- **Always create and work on a feature branch**, branched from the latest
+  `main`, for every change — no matter how small.
+- **Merging to `main` requires a pull request (PR).** Do not merge locally into
+  `main`; open a PR and let it go through review and required checks.
+- **Force pushing is protected.** Never force-push `main`. Avoid force-pushing
+  shared branches as well.
+- Follow the existing branch naming style, for example:
+  - `feature/<short-description>` for new functionality
+  - `tech-debt/<short-description>` for refactors and cleanup
+- Keep commits small and focused, with clear English commit messages.
+- Before opening a PR, make sure the test suite passes (`python -m pytest`) and
+  the workflow in `.github/workflows/tests.yml` can run successfully.
+
 ## Project overview
 
 PythonNotesApp is a small notes application built with a layered
